@@ -7,6 +7,7 @@ export type AMapControl = (typeof AMAP_CONTROLS)[number];
 
 export interface EntityConfig {
   show_history?: boolean;
+  focus_on_fit?: boolean;
   color?: string;
 }
 

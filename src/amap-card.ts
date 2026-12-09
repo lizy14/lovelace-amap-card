@@ -239,9 +239,10 @@ export class AMapCard extends LitElement implements LovelaceCard {
       }
 
       const fitView: AMap.Overlay[] = [];
+      const fallbackFitView: AMap.Overlay[] = [];
 
       if (this._config.showHistory) {
-        await this._loadHistoryTracks(AMap, fitView, gen);
+        await this._loadHistoryTracks(AMap, fitView, fallbackFitView, gen);
       }
 
       if (gen !== this._mapGen || !this.map) return;
@@ -256,10 +257,16 @@ export class AMapCard extends LitElement implements LovelaceCard {
           if (gen !== this._mapGen || !this.map) return;
           this.map.add(marker);
           this.map.add(circle);
-          fitView.push(circle);
+          fallbackFitView.push(circle);
+          if (this._config.entity_settings?.[entityId]?.focus_on_fit !== false) {
+            fitView.push(circle);
+          }
         }
       }
-      this.map.setFitView(fitView);
+      const targetFitView = fitView.length > 0 ? fitView : fallbackFitView;
+      if (targetFitView.length > 0) {
+        this.map.setFitView(targetFitView);
+      }
       this._mapLoaded = true;
     } catch (e) {
       console.error("[AMap Card] 加载地图失败:", e);
@@ -292,7 +299,12 @@ export class AMapCard extends LitElement implements LovelaceCard {
     return ENTITY_DEFAULT_COLOR;
   }
 
-  private async _loadHistoryTracks(AMapNS: typeof AMap, fitView: AMap.Overlay[], gen: number) {
+  private async _loadHistoryTracks(
+    AMapNS: typeof AMap,
+    fitView: AMap.Overlay[],
+    fallbackFitView: AMap.Overlay[],
+    gen: number
+  ) {
     const historyHours = this._config.historyHours ?? DEFAULT_CONFIG.historyHours;
     const endTime = new Date();
     const startTime = new Date(endTime.getTime() - historyHours * 60 * 60 * 1000);
@@ -331,7 +343,10 @@ export class AMapCard extends LitElement implements LovelaceCard {
         });
 
         this.map.add(polyline);
-        fitView.push(polyline);
+        fallbackFitView.push(polyline);
+        if (settings?.focus_on_fit !== false) {
+          fitView.push(polyline);
+        }
       } catch (error) {
         console.error(`[AMap Card] 加载 ${entityId} 的历史数据失败:`, error);
       }
