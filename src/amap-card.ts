@@ -325,13 +325,34 @@ export class AMapCard extends LitElement implements LovelaceCard {
         if (!historyData || historyData.length === 0) continue;
 
         const path = this._processHistoryData(historyData);
-        if (path.length < 2) continue;
+        const points = this._config.historyPoints === true;
+        if (path.length < (points ? 1 : 2)) continue;
 
         const color = await this._resolveEntityColorAsync(
           entityId,
           stateObj.attributes as Record<string, unknown>
         );
         const width = this._config.historyWidth ?? DEFAULT_CONFIG.historyWidth;
+
+        if (gen !== this._mapGen || !this.map) return;
+        if (points) {
+          const dots = path.map(([lng, lat]) => new AMapNS.CircleMarker({
+            center: new AMapNS.LngLat(lng, lat),
+            radius: width,
+            fillColor: color,
+            fillOpacity: 0.85,
+            strokeWeight: 0,
+            strokeOpacity: 0,
+            zIndex: 10,
+            bubble: true,
+          }));
+          this.map.add(dots);
+          for (const dot of dots) {
+            fallbackFitView.push(dot);
+            if (settings?.focus_on_fit !== false) fitView.push(dot);
+          }
+          continue;
+        }
 
         const polyline = new AMapNS.Polyline({
           path: path,

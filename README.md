@@ -41,3 +41,7 @@ Home Assistant 的高德地图卡片。
 | -------------------------------------------------------------------- | :-------------------------------------------------------------------------: |
 | [boilerplate-card](https://github.com/custom-cards/boilerplate-card) | [MIT](https://github.com/custom-cards/boilerplate-card/blob/master/LICENSE) |
 | [ha-map-card](https://github.com/nathan-gs/ha-map-card) | [MIT](https://github.com/nathan-gs/ha-map-card/blob/main/LICENSE) |
+
+## History rendering (fork)
+
+With `showHistory: true`, set `historyPoints: true` to draw unconnected dots, including isolated locations. Omit it or set it to `false` for lines. `historyWidth` controls the dot radius or line width in pixels. Per-entity colors, `show_history` and `focus_on_fit` still apply.

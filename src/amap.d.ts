@@ -95,6 +95,10 @@ declare namespace AMap {
     on(event: string, handler: () => void): void;
   }
 
+  class CircleMarker extends Overlay {
+    constructor(options: CircleOptions & { zIndex: number; bubble: boolean });
+  }
+
   class Polyline extends Overlay {
     constructor(options?: PolylineOptions);
   }

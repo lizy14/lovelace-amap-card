@@ -71,5 +71,6 @@ export const DEFAULT_CONFIG = {
   entities: [],
   showHistory: false,
   historyHours: 24,
+  historyPoints: false,
   historyWidth: 3,
 };

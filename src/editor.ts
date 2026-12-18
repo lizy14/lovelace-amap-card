@@ -193,6 +193,11 @@ export class AMapCardEditor extends LitElement implements LovelaceCardEditor {
               label: customLocalize("editor.history.hours"),
             },
             {
+              name: "historyPoints",
+              selector: { boolean: {} },
+              label: customLocalize("editor.history.points"),
+            },
+            {
               name: "historyWidth",
               selector: {
                 number: { min: 1, max: 10, step: 1, mode: "slider" },

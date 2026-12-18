@@ -29,5 +29,6 @@ export interface AMapCardConfig extends LovelaceCardConfig {
   entity_settings?: Record<string, EntityConfig>;
   showHistory?: boolean;
   historyHours?: number;
+  historyPoints?: boolean;
   historyWidth?: number;
 }

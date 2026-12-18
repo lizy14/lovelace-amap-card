@@ -53,7 +53,8 @@
     "history": {
       "showHistory": "Show History Track",
       "hours": "History Duration (Hours)",
-      "width": "Track Line Width",
+      "points": "Show history as unconnected dots",
+      "width": "Line width / dot radius (px)",
       "entitySettings": "Entity Track Settings"
     }
   }
